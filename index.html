@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base Logo Style Emoji Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0052FF 0%, #0033AA 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0052FF;
+            margin-bottom: 8px;
+            font-size: 2.8em;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 35px;
+            font-size: 1.15em;
+        }
+
+        .base-logo-preview {
+            background: #0052FF;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,82,255,0.3);
+        }
+
+        .base-logo-preview h2 {
+            color: white;
+            font-size: 5em;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            margin: 0;
+            text-transform: lowercase;
+        }
+
+        .quick-text-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .text-preset {
+            padding: 18px 10px;
+            background: #f5f5f5;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .text-preset:hover {
+            background: #0052FF;
+            color: white;
+            border-color: #0052FF;
+            transform: translateY(-3px);
+        }
+
+        .input-section {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            color: #333;
+            font-weight: 700;
+            font-size: 1.15em;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 18px;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1.5em;
+            font-weight: 900;
+            transition: all 0.3s;
+            text-transform: lowercase;
+            letter-spacing: -0.02em;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #0052FF;
+            box-shadow: 0 0 0 4px rgba(0,82,255,0.1);
+        }
+
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .style-option {
+            padding: 30px 15px;
+            border-radius: 12px;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.8em;
+            letter-spacing: -0.02em;
+        }
+
+        .style-option:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .style-option.active {
+            border-color: #000;
+            box-shadow: 0 0 0 2px white, 0 0 0 5px #000;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 22px;
+            background: #0052FF;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.5em;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .generate-btn:hover {
+            background: #0041CC;
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,82,255,0.4);
+        }
+
+        .preview-section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 35px;
+            margin-top: 35px;
+            text-align: center;
+            display: none;
+        }
+
+        .preview-section.show {
+            display: block;
+        }
+
+        .preview-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        #canvas {
+            border: 4px solid #0052FF;
+            border-radius: 20px;
+            max-width: 100%;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .download-btn {
+            padding: 16px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.05em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40,167,69,0.4);
+        }
+
+        .tips {
+            background: linear-gradient(135deg, #e7f3ff 0%, #f0f8ff 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 6px solid #0052FF;
+        }
+
+        .tips h3 {
+            color: #0052FF;
+            margin-bottom: 15px;
+            font-weight: 800;
+            font-size: 1.3em;
+        }
+
+        .tips ul {
+            margin-left: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .tips li {
+            margin: 10px 0;
+        }
+
+        .tips strong {
+            color: #0052FF;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .base-logo-preview h2 {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>base</h1>
+        <p class="subtitle">Create Base-style logo emojis for your text</p>
+
+        <div class="base-logo-preview">
+            <h2>base</h2>
+        </div>
+
+        <div class="tips">
+            <h3>🎯 Quick Start - Click Any Text!</h3>
+        </div>
+
+        <div class="quick-text-options">
+            <div class="text-preset" onclick="setText('base')">base</div>
+            <div class="text-preset" onclick="setText('drop')">drop</div>
+            <div class="text-preset" onclick="setText('web3')">web3</div>
+            <div class="text-preset" onclick="setText('da')">da</div>
+            <div class="text-preset" onclick="setText('btc')">btc</div>
+            <div class="text-preset" onclick="setText('eth')">eth</div>
+            <div class="text-preset" onclick="setText('defi')">defi</div>
+            <div class="text-preset" onclick="setText('nft')">nft</div>
+        </div>
+
+        <div class="input-section">
+            <label>✍️ Your Text (1-5 characters work best):</label>
+            <input type="text" id="logoText" placeholder="base" maxlength="6" value="base">
+        </div>
+
+        <div class="input-section">
+            <label>🎨 Color Style:</label>
+            <div class="style-grid">
+                <div class="style-option active" data-color="base-blue" style="background: #0052FF;">
+                    base
+                </div>
+                <div class="style-option" data-color="blue-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    base
+                </div>
+                <div class="style-option" data-color="purple" style="background: linear-gradient(135deg, #8B00FF 0%, #4B0082 100%);">
+                    base
+                </div>
+                <div class="style-option" data-color="green" style="background: linear-gradient(135deg, #00FF7F 0%, #00CED1 100%);">
+                    base
+                </div>
+                <div class="style-option" data-color="gold" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);">
+                    base
+                </div>
+                <div class="style-option" data-color="red" style="background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);">
+                    base
+                </div>
+                <div class="style-option" data-color="dark" style="background: #1a1a1a;">
+                    base
+                </div>
+                <div class="style-option" data-color="black" style="background: #000;">
+                    base
+                </div>
+            </div>
+        </div>
+
+        <button class="generate-btn" onclick="generateLogo()">✨ Generate</button>
+
+        <div class="tips">
+            <h3>💡 Perfect For:</h3>
+            <ul>
+                <li><strong>Twitter Name:</strong> Add next to your name → "Drop Authority base"</li>
+                <li><strong>Discord:</strong> Custom server emoji (use 128x128)</li>
+                <li><strong>Profile:</strong> Stand out with lowercase minimalist style</li>
+                <li><strong>Best Results:</strong> Short words (3-5 letters), lowercase</li>
+                <li><strong>Inspired by:</strong> Base blockchain's iconic blue logo</li>
+            </ul>
+        </div>
+
+        <div class="preview-section" id="previewSection">
+            <h2>Your Logo:</h2>
+            <canvas id="canvas" width="400" height="400"></canvas>
+            <div class="download-grid">
+                <button class="download-btn" onclick="downloadLogo(64)">64×64</button>
+                <button class="download-btn" onclick="downloadLogo(128)">128×128 ⭐</button>
+                <button class="download-btn" onclick="downloadLogo(256)">256×256</button>
+                <button class="download-btn" onclick="downloadLogo(512)">512×512</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentColor = 'base-blue';
+        let currentText = 'base';
+
+        // Color option handling
+        document.querySelectorAll('.style-option').forEach(opt => {
+            opt.addEventListener('click', function() {
+                document.querySelectorAll('.style-option').forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+                currentColor = this.dataset.color;
+            });
+        });
+
+        // Text input handling
+        document.getElementById('logoText').addEventListener('input', function() {
+            currentText = this.value.toLowerCase();
+        });
+
+        function setText(text) {
+            currentText = text;
+            document.getElementById('logoText').value = text;
+            generateLogo();
+        }
+
+        function generateLogo() {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            
+            // Clear
+            ctx.clearRect(0, 0, size, size);
+
+            // Apply color
+            applyColor(ctx, currentColor, size);
+
+            // Draw rounded rectangle background
+            const padding = size * 0.08;
+            const cornerRadius = size * 0.12;
+            
+            roundRect(ctx, padding, padding, size - padding * 2, size - padding * 2, cornerRadius);
+            ctx.fill();
+
+            // Draw text with Base style
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // Calculate font size based on text length
+            let fontSize;
+            const textLength = currentText.length;
+            if (textLength <= 2) {
+                fontSize = size * 0.45;
+            } else if (textLength <= 4) {
+                fontSize = size * 0.35;
+            } else {
+                fontSize = size * 0.28;
+            }
+            
+            ctx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif`;
+            
+            // Subtle shadow
+            ctx.shadowColor = 'rgba(0,0,0,0.15)';
+            ctx.shadowBlur = 6;
+            ctx.shadowOffsetY = 3;
+            
+            ctx.fillStyle = 'white';
+            
+            // Adjust letter spacing for Base style
+            const text = currentText || 'base';
+            ctx.letterSpacing = '-0.03em';
+            ctx.fillText(text, size / 2, size / 2 + fontSize * 0.05);
+
+            // Show preview
+            document.getElementById('previewSection').classList.add('show');
+        }
+
+        function applyColor(ctx, color, size) {
+            let gradient;
+            
+            switch(color) {
+                case 'base-blue':
+                    ctx.fillStyle = '#0052FF';
+                    break;
+                    
+                case 'blue-gradient':
+                    gradient = ctx.createLinearGradient(0, 0, size, size);
+                    gradient.addColorStop(0, '#667eea');
+                    gradient.addColorStop(1, '#764ba2');
+                    ctx.fillStyle = gradient;
+                    break;
+
+                case 'purple':
+                    gradient = ctx.createLinearGradient(0, 0, size, size);
+                    gradient.addColorStop(0, '#8B00FF');
+                    gradient.addColorStop(1, '#4B0082');
+                    ctx.fillStyle = gradient;
+                    break;
+
+                case 'green':
+                    gradient = ctx.createLinearGradient(0, 0, size, size);
+                    gradient.addColorStop(0, '#00FF7F');
+                    gradient.addColorStop(1, '#00CED1');
+                    ctx.fillStyle = gradient;
+                    break;
+
+                case 'gold':
+                    gradient = ctx.createLinearGradient(0, 0, size, size);
+                    gradient.addColorStop(0, '#FFD700');
+                    gradient.addColorStop(1, '#FFA500');
+                    ctx.fillStyle = gradient;
+                    break;
+
+                case 'red':
+                    gradient = ctx.createLinearGradient(0, 0, size, size);
+                    gradient.addColorStop(0, '#FF416C');
+                    gradient.addColorStop(1, '#FF4B2B');
+                    ctx.fillStyle = gradient;
+                    break;
+
+                case 'dark':
+                    ctx.fillStyle = '#1a1a1a';
+                    break;
+
+                case 'black':
+                    ctx.fillStyle = '#000000';
+                    break;
+            }
+        }
+
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        function downloadLogo(targetSize) {
+            const originalCanvas = document.getElementById('canvas');
+            const downloadCanvas = document.createElement('canvas');
+            downloadCanvas.width = targetSize;
+            downloadCanvas.height = targetSize;
+            
+            const ctx = downloadCanvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(originalCanvas, 0, 0, targetSize, targetSize);
+
+            const link = document.createElement('a');
+            link.download = `${currentText}-logo-${targetSize}x${targetSize}.png`;
+            link.href = downloadCanvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Generate default on load
+        window.onload = () => generateLogo();
+    </script>
+</body>
+</html>
